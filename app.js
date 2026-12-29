@@ -51,7 +51,7 @@ const send = (list, id, value) => sync.write(uid, list, id, value || null).catch
 async function connect() {
   ready = true; home();
   try { sync = await openSync(); } catch { connect.note = 'Syncing is out of reach right now. Progress is saved on this device.'; }
-  if (sync) sync.onUser(id => (id ? attach(id) : detach()).catch(() => { connect.note = 'Syncing could not start. Progress is saved on this device. Reload to try again.'; refresh(); }));
+  if (sync) sync.onUser(id => (id ? attach(id) : detach()).catch(e => { connect.note = `You are signed in, but syncing could not start. Progress is saved on this device. Reload to try again. (${e.code || e.message})`; refresh(); }));
   refresh();
 }
 const refresh = () => view === 'home' && home();
@@ -79,9 +79,16 @@ async function attach(id) {
   watching = LISTS.map(l => sync.watch(id, l, all => { S[l] = all; local.set('data', S); refresh(); }, () => toast('Syncing stopped. Reload the page to reconnect.')));
   connect.note = ''; refresh();
 }
+const SIGNIN = {
+  'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups for this page, then try again.',
+  'auth/popup-closed-by-user': 'The sign-in window closed before it finished. If you did not close it, turn off your browser’s tracking protection for this page (the lion icon in Brave), then try again.',
+  'auth/network-request-failed': 'Google could not be reached. Check your connection, or turn off your browser’s blocker for this page.',
+};
 async function signIn() {
+  connect.note = 'Finish signing in in the Google window.'; refresh();
   try { await sync.signIn(); } catch (e) {
-    if (!/popup-closed|cancelled/.test(e.code || '')) toast(/popup-blocked/.test(e.code) ? 'Your browser blocked the sign-in window. Allow pop-ups for this page and try again.' : `Sign-in did not work (${e.code || 'unknown reason'}).`);
+    if (e.code === 'auth/cancelled-popup-request') return; // a newer window took over
+    connect.note = `${SIGNIN[e.code] || 'Sign-in did not work.'} (${e.code || e.message})`; refresh();
   }
 }
 async function signOut() {
