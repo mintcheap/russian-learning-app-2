@@ -1,0 +1,34 @@
+[
+{"pic":"☕","name":"At the café","turns":[
+ ["Здра́вствуйте! Что вы хоти́те?","Hello! What would you like?","Say you want tea.",["Я хочу́ чай.","Чай, пожалуйста","Можно чай"]],
+ ["С са́харом и́ли без са́хара?","With or without sugar?","You take it without sugar.",["Без са́хара, пожа́луйста.","Без сахара"]],
+ ["Хоти́те блины́? О́чень вку́сно!","Would you like pancakes? They’re delicious!","Say yes, please.",["Да, пожа́луйста.","Да, спасибо","Да, я хочу блины"]],
+ ["Вот ваш чай и блины́. Прия́тного аппети́та!","Here are your tea and pancakes. Enjoy!","Say thank you.",["Спаси́бо!"]],
+ ["Хоти́те ещё чай?","Would you like more tea?","Ask for the bill.",["Счёт, пожа́луйста.","Можно счёт"]],
+ ["Пятьсо́т рубле́й. Нали́чные и́ли ка́ртой?","Five hundred roubles. Cash or by card?","You pay by card.",["Ка́ртой, пожа́луйста.","Картой"]]],
+ "end":["Спаси́бо! Хоро́шего дня!","Thank you! Have a nice day!"]},
+{"pic":"🧀","name":"At the market","turns":[
+ ["До́брый день! Что вы хоти́те?","Good afternoon! What would you like?","Say you want cheese.",["Я хочу́ сыр.","Сыр, пожалуйста","Можно сыр"]],
+ ["Вот сыр. О́чень вку́сно!","Here’s the cheese. It’s delicious!","Ask how much it is.",["Ско́лько э́то сто́ит?","Сколько стоит","Сколько стоит сыр"]],
+ ["Три́ста рубле́й.","Three hundred roubles.","Say it’s expensive.",["Э́то до́рого.","Дорого","Это очень дорого"]],
+ ["Хорошо́, две́сти рубле́й!","All right, two hundred roubles!","Say you’ll take it.",["Хорошо́, я возьму́.","Я возьму","Я возьму сыр"]],
+ ["Что ещё?","What else?","Ask for honey, please.",["Мёд, пожа́луйста.","И мёд, пожалуйста","Я хочу мёд","Можно мёд"]],
+ ["Вот мёд. Э́то всё?","Here’s the honey. Is that all?","Say yes, that’s all.",["Да, э́то всё.","Да, всё","Всё"]]],
+ "end":["Спаси́бо! До свида́ния!","Thank you! Goodbye!"]},
+{"pic":"🚉","name":"At the train station","turns":[
+ ["Здра́вствуйте! Куда́ вы е́дете?","Hello! Where are you going?","You’re going to Moscow.",["Я е́ду в Москву́.","В Москву","Билет в Москву, пожалуйста"]],
+ ["В одну́ сто́рону и́ли туда́ и обра́тно?","One way, or there and back?","You want there and back.",["Туда́ и обра́тно, пожа́луйста.","Туда и обратно"]],
+ ["Когда́? Сего́дня и́ли за́втра?","When? Today or tomorrow?","You travel tomorrow.",["За́втра."]],
+ ["У́тром и́ли ве́чером?","In the morning or in the evening?","Choose the morning.",["У́тром.","Утром, пожалуйста"]],
+ ["Ваш па́спорт, пожа́луйста.","Your passport, please.","Hand it over: here is my passport.",["Вот мой па́спорт.","Вот паспорт","Вот, пожалуйста"]],
+ ["Спаси́бо. Вот ваш биле́т.","Thank you. Here’s your ticket.","Ask where the platform is.",["Где платфо́рма?","Извините, где платформа"]]],
+ "end":["Пря́мо и напра́во. Уда́чи!","Straight ahead and to the right. Good luck!"]},
+{"pic":"🗺️","name":"Asking the way","turns":[
+ ["Здра́вствуйте!","Hello!","Ask, politely, where the museum is.",["Извини́те, где музе́й?","Где музей","Здравствуйте, где музей"]],
+ ["Иди́те пря́мо, пото́м нале́во.","Go straight ahead, then left.","Say you don’t understand.",["Я не понима́ю.","Извините, я не понимаю"]],
+ ["Вы говори́те по-ру́сски?","Do you speak Russian?","Say you speak a little.",["Я говорю́ немно́го.","Немного","Да, немного","Я немного говорю"]],
+ ["Хорошо́! Пря́мо, пото́м нале́во.","Good! Straight ahead, then left.","Ask them to repeat it, please.",["Повтори́те, пожа́луйста.","Повторите","Повторите медленно"]],
+ ["Пря́мо. Пото́м нале́во.","Straight ahead. Then left.","Ask if it’s far.",["Э́то далеко́?","Далеко"]],
+ ["Нет, э́то ря́дом.","No, it’s nearby.","Say thank you and goodbye.",["Спаси́бо, до свида́ния!","Большое спасибо, до свидания"]]],
+ "end":["До свида́ния! Хоро́шего дня!","Goodbye! Have a nice day!"]}
+]
