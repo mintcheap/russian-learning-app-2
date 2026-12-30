@@ -1,0 +1,44 @@
+[
+{"id":"k1","title":"Big reactions","pic":"🤯","items":[
+ ["t-cho","чё","what? huh?","🤨","cho",2,"Your friend mumbles something. You didn’t catch a word of it.","Чё? Я не понима́ю!","What? I don’t get it!","The street version of «что». Rude to strangers: ask them «что?» or «извини́те?».",["чо","что","че"]],
+ ["t-blin","блин","damn, shoot","🤦","blin",1,"You get home and see that your keys are still at work.","Блин! Где ключ?","Damn! Where’s the key?","It really means “pancake”. A mild word people use instead of a swear word.",[]],
+ ["t-schas","щас","now, just a sec","✋","shchas",1,"Everyone is waiting at the door. You need one more second.","Щас, я иду́!","Just a sec, I’m coming!","«Сейча́с» said fast. You hear it everywhere, but write «сейча́с».",["сейчас","ща"]],
+ ["t-pofig","по́фиг","I don’t care, whatever","🤷","PO-fik",2,"Someone says your socks don’t match. You couldn’t care less.","Мне по́фиг.","I don’t care.","The г at the end sounds like к. It’s blunt, so keep it for close friends.",["пофик","по фигу"]],
+ ["t-zabey","забе́й","forget it, let it go","😌","za-BYEY",1,"Your friend keeps worrying about a tiny mistake. Tell them to drop it.","Забе́й, всё хорошо́.","Forget it, it’s all good.","Said to one friend. It calms things down.",[]],
+ ["t-daladno","да ла́дно","no way! come on!","😲","da LAD-na",1,"Your friend says they met a film star on the bus. You don’t believe it.","Да ла́дно! Где?","No way! Where?","The tone does the work: surprise makes it “no way!”.",[]]]},
+{"id":"k2","title":"Joy and surprise","pic":"🤩","items":[
+ ["t-nichegosebe","ничего́ себе́","wow! well I never!","😮","ni-chi-VO si-BYE",0,"You see how tall the mountain really is. You are stunned.","Ничего́ себе́! Кака́я гора́!","Wow! What a mountain!","The г is said as в: “ni-chi-VO”.",[]],
+ ["t-klassno","кла́ссно","great, lovely","😃","KLAS-na",0,"A friend asks how your holiday was. You had a great time.","Бы́ло о́чень кла́ссно!","It was really great!","A warm, safe word for anything you liked.",[]],
+ ["t-kruto","кру́то","cool!","😎","KROO-ta",1,"Your friend shows you a new motorbike. You think it’s awesome.","Кру́то! Э́то твой?","Cool! Is it yours?","It really means “steep”.",[]],
+ ["t-pravda","пра́вда","really? is that true?","🧐","PRAV-da",0,"You hear surprising news and politely check that it’s true.","Пра́вда? Не мо́жет быть!","Really? It can’t be!","Also means “truth”.",[]],
+ ["t-ura","ура́","hooray!","🥳","oo-RA",0,"The food finally arrives and everyone cheers.","Ура́! Пельме́ни!","Hooray! Dumplings!","Shout it. That’s what it’s for.",[]],
+ ["t-zhest","жесть","that’s rough, that’s crazy","😬","zhest’",1,"Your friend had no hot water for a whole month. You feel for them.","Ме́сяц без воды́? Жесть!","A month without water? That’s rough!","It really means “tin”. For things that are shocking or awful.",[]]]},
+{"id":"k3","title":"Saying yes","pic":"👍","items":[
+ ["t-aga","ага́","yeah, uh-huh","🙂","a-GA",1,"You’re half listening on the phone and just show you’re following.","Ага́, я понима́ю.","Yeah, I understand.","A lazy yes. With officials say «да».",[]],
+ ["t-davay","дава́й","let’s do it, go on","🙌","da-VAY",1,"A friend suggests getting ice cream. You’re in.","Дава́й! Я хочу́ моро́женое.","Let’s! I want ice cream.","Very common. Friends also say it to end a call: «Ну, дава́й!»",[]],
+ ["t-konechno","коне́чно","of course","😊","ka-NYESH-na",0,"A stranger politely asks if they may sit next to you. They certainly may.","Да, коне́чно!","Yes, of course!","Written with ч but said with ш.",[]],
+ ["t-tochno","то́чно","exactly, that’s right","🎯","TOCH-na",0,"Your friend finally remembers the name you both forgot. They got it right.","То́чно! Э́то апте́ка.","Exactly! It’s the pharmacy.","As a question, «То́чно?» means “Are you sure?”.",[]],
+ ["t-bezproblem","без пробле́м","no problem","👌","byes pra-BLYEM",0,"Someone thanks you and worries that they bothered you. It was no trouble.","Без пробле́м!","No problem!","Friendly and safe.",[]],
+ ["t-ladno","ла́дно","all right then, fine","😮‍💨","LAD-na",1,"You wanted to stay home, but your friends insist. You give in.","Ну ла́дно, идём.","All right then, let’s go.","Often means giving in a little.",[]]]},
+{"id":"k4","title":"Little disasters","pic":"🙈","items":[
+ ["t-oy","ой","oops! ouch!","🫢","oy",0,"You step on someone’s foot on the metro.","Ой, извини́те!","Oops, sorry!","The sound every Russian makes when something slips.",["ой ой"]],
+ ["t-uzhas","у́жас","how awful!","😱","OO-zhas",0,"You look out of the window: rain, wind and snow, all at once.","У́жас! Кака́я пого́да!","How awful! What weather!","It means “horror”, but people use it for small things too.",[]],
+ ["t-kapets","капе́ц","what a disaster","💥","ka-PYETS",1,"You open your bag and the soup is all over your laptop. Slang time.","Всё, капе́ц.","That’s it, I’m done for.","Slang for when everything goes wrong. Not for the office.",[]],
+ ["t-chyort","чёрт","damn it!","😤","chort",2,"The bus drives off in your face. You’re properly angry.","Чёрт! Мой авто́бус!","Damn it! My bus!","It means “devil”. A mild swear word: some people don’t like it.",["черт"]],
+ ["t-nichego","ничего́","it’s nothing, never mind","😇","ni-chi-VO",0,"Someone bumps into you and apologises. You’re not hurt.","Ничего́, ничего́.","It’s nothing, don’t worry.","Also a modest answer to «Как дела́?»: “not bad”.",[]],
+ ["t-vsyonorm","всё норма́льно","everything’s fine","🫡","fsyo nar-MAL’-na",0,"You trip on the stairs. People ask if you are OK. You are.","Спаси́бо, всё норма́льно.","Thanks, everything’s fine.","The в is said as ф.",[]]]},
+{"id":"k5","title":"Sounding natural","pic":"💬","items":[
+ ["t-nu","ну","well…","🤔","noo",0,"Someone asks if you like the soup. You hesitate before you answer.","Ну… не о́чень.","Well… not really.","Buys you time to think. It does not mean “no”!",[]],
+ ["t-koroche","коро́че","anyway, long story short","⏩","ka-RO-che",1,"Your story is getting far too long. You jump to the end.","Коро́че, я до́ма.","Anyway, I’m home.","It really means “shorter”. Very common among young people.",[]],
+ ["t-voobshche","вообще́","at all, in general","🙅","vap-SHCHE",0,"You want to stress that you understand nothing whatsoever.","Я вообще́ не понима́ю.","I don’t understand at all.","Makes «не» stronger. In fast speech it shrinks to «ваще́».",["ваще"]],
+ ["t-tipa","ти́па","like, sort of","🫤","TEE-pa",1,"You can’t find the exact word, so you describe it loosely.","Э́то ти́па суп.","It’s like, a soup.","Used the way English speakers use “like”.",[]],
+ ["t-kstati","кста́ти","by the way","💡","KSTA-ti",0,"You suddenly remember something else you wanted to tell them.","Кста́ти, где А́нна?","By the way, where’s Anna?","A neat way to change the subject.",[]],
+ ["t-znachit","зна́чит","so, that means","🧩","ZNA-chit",0,"You sum up the plan and check that everyone agrees.","Зна́чит, за́втра в парк?","So, to the park tomorrow?","Starts a conclusion.",[]]]},
+{"id":"k6","title":"With friends","pic":"🧑‍🤝‍🧑","items":[
+ ["t-zdraste","здра́сте","hello there","👋","ZDRAS-tye",0,"You walk into your usual shop and greet the shopkeeper in passing.","Здра́сте! Мо́жно хлеб?","Hello! May I have some bread?","«Здра́вствуйте» the way people really say it.",["здравствуйте","здрасьте"]],
+ ["t-chokak","чё как","what’s up?","🤙","cho kak",1,"You run into your best friend and ask how things are.","Приве́т! Чё как?","Hi! What’s up?","Only for close friends. Otherwise ask «Как дела́?».",["чо как","че как","что как"]],
+ ["t-poshli","пошли́","let’s go!","🏃","pash-LEE",1,"Everyone has their coat on. It’s time to leave together.","Всё, пошли́!","Right, let’s go!","The everyday way to say «идём».",[]],
+ ["t-podozhdi","подожди́","wait!","⏳","pa-dazh-DEE",1,"Your friend walks off while you’re still tying your shoe.","Подожди́, я щас!","Wait, just a sec!","To a stranger or a group: «подожди́те».",[]],
+ ["t-otstan","отста́нь","leave me alone","😒","at-STAN’",2,"Your brother keeps poking you while you try to read.","Отста́нь, я чита́ю!","Leave me alone, I’m reading!","Fine between siblings, rude to anyone else.",[]],
+ ["t-pokapoka","ну, пока́","bye then","📞","noo pa-KA",1,"The phone call with your friend is over. You hang up.","Ну, пока́! До за́втра!","Bye then! See you tomorrow!","That little «ну» makes it sound natural.",["пока","ну пока"]]]}
+]

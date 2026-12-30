@@ -127,6 +127,15 @@ export function reviewSteps(ids) {
   return ids.map((id, i) => ({ part: 'Review', k: i % 2 ? 'recall' : 'pick', id, review: true }));
 }
 
+// Real talk: see the moment and the word, choose the right reaction, then act it out.
+export function talkSteps(ids, rnd = Math.random) {
+  return [
+    ...ids.map(id => ({ part: 'The moment', k: 'feel', id })),
+    ...shuffle(ids, rnd).map(id => ({ part: 'React', k: 'react', id })),
+    ...shuffle(ids, rnd).map(id => ({ part: 'Act it out', k: 'act', id })),
+  ];
+}
+
 // A missed step comes back a few steps later, but only twice, and within the same part.
 export function requeue(steps, at) {
   const s = steps[at], again = (s.again || 0) + 1;

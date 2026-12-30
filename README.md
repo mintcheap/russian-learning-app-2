@@ -6,6 +6,7 @@ A small web app for learning Russian from zero, about 15 minutes a day. You hear
 
 - 28 lessons with 230 words and phrases: first words, food, city and nature, travel
 - Spaced review after 1, 3, 7, 16 and 35 days
+- Real talk: 36 everyday spoken words, each with its moment, tone and an example to act out
 - Listening stories, scripted role-plays and typing on a Russian keyboard
 - Speech checking in browsers that support it (Chrome, Edge, Safari)
 

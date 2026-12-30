@@ -120,3 +120,27 @@ test('signing in keeps progress from both places', () => {
   assert.deepEqual(out.map(x => x[0]), ['a', 'c']);
   assert.deepEqual(L.mergeList('mine', { x: { ru: 'я' } }, {}).length, 1);
 });
+
+test('real talk words are complete, unique and stress-marked', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = async f => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'));
+  const packs = await read('./talk.json'), lessons = await read('./lessons.json');
+  const ids = new Set(lessons.lessons.flatMap(l => l.items.map(i => i[0])));
+  const vowels = /[аеёиоуыэюя]/gi;
+  for (const p of packs) {
+    assert.equal(p.items.length, 6);
+    assert.equal(new Set(p.items.map(i => i[2])).size, 6);
+    for (const w of p.items) {
+      assert.equal(w.length, 11, w[0]);
+      assert.ok(!ids.has(w[0]), w[0]); ids.add(w[0]);
+      assert.ok([0, 1, 2].includes(w[5]), w[0]); assert.ok(Array.isArray(w[10]));
+      for (const text of [w[1], w[7]]) {
+        assert.ok(!/[a-z]/i.test(text), text);
+        for (const x of L.words(text)) if ((x.match(vowels) || []).length > 1) assert.ok(/\u0301|ё/.test(x), x);
+      }
+    }
+    const steps = L.talkSteps(p.items.map(i => i[0]));
+    assert.equal(steps.length, 18);
+  }
+  assert.equal(packs.length, 6);
+});

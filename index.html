@@ -49,6 +49,7 @@ section h2{font-size:26px;margin-bottom:14px}
 .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:36px}
 .extras button{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;text-align:start;padding:16px;align-items:center}
 .extras span{font-size:32px;grid-row:span 2;line-height:1}.extras b{font-weight:600}
+.extras button:first-child:nth-last-child(odd){grid-column:1/-1}
 .path{background:var(--pale);padding-block:32px 44px}
 .weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
 .weeks h3{font-size:19px;margin-bottom:8px}
@@ -78,6 +79,11 @@ section h2{font-size:26px;margin-bottom:14px}
 .line button,.tiles button{font-size:20px;background:var(--pale)}.line button{background:var(--yolk);color:var(--yolkink)}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px}
 .note{background:var(--pale);border-radius:18px;padding:24px;font-size:19px;text-align:start}
+.moment{font-size:21px;max-width:30em;text-wrap:balance}
+.talk{display:grid;gap:10px;justify-items:center;width:100%}
+.tone{border-radius:99px;padding:4px 14px;font-size:15px;font-weight:700;border:2px solid var(--goodline);background:var(--good)}
+.tone.t1{border-color:var(--teal);background:var(--pale)}.tone.t2{border-color:var(--badline);background:var(--bad)}
+.line1{width:100%;max-width:460px}.line1 b{display:block;font-size:21px}
 .letter{font:700 clamp(80px,22vw,130px)/1.1 Rubik,sans-serif;color:var(--hero)}
 :root[data-theme=dark] .letter{color:var(--yolk)}
 .keys{display:grid;gap:5px;width:100%}.keys div{display:flex;gap:4px;justify-content:center}

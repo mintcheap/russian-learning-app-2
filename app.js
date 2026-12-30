@@ -24,7 +24,7 @@ function toast(text) {
 }
 
 // ---------------------------------------------------------------- lessons
-let data, scenes, items = {};
+let data, scenes, talk, items = {};
 const withMine = () => ({ ...items, ...Object.fromEntries(Object.entries(S.mine).map(([id, m]) => [id, { id, ru: m.ru, en: m.en, pic: '📝', mine: true }])) });
 const item = id => withMine()[id];
 
@@ -245,7 +245,7 @@ function bird(done, next) {
 function show(name, ...kids) {
   view = name;
   $('leave').hidden = name === 'home'; $('mywords').hidden = name !== 'home';
-  $('leave').textContent = ['core', 'review'].includes(name) ? 'Save and leave' : 'Back to today';
+  $('leave').textContent = ['core', 'review', 'talk'].includes(name) ? 'Save and leave' : 'Back to today';
   app.replaceChildren(...kids.flat().filter(Boolean));
 }
 const leave = () => { hush(); rec?.abort(); clock.stop(); home(); scrollTo(0, 0); };
@@ -261,7 +261,7 @@ function home() {
 
   let title, text, go = null, note = `Week ${week + 1}: ${data.weeks[week]}. A feather gets its colours with every lesson.`;
   if (open) {
-    title = open.type === 'core' ? open.lesson.title : 'Your review';
+    title = open.type === 'core' ? open.lesson.title : open.type === 'talk' ? talk.find(p => p.id === open.pack).title : 'Your review';
     text = `You stopped at step ${open.at + 1} of ${open.steps.length}.`;
     go = h('button', { className: 'go', onclick: () => play(open) }, 'Continue');
   } else if (finished) {
@@ -292,6 +292,7 @@ function home() {
     h('section', { className: 'wrap' }, h('h2', {}, 'A little more'),
       syncBar(), connect.note && h('p', { className: 'small', style: 'margin-bottom:12px' }, connect.note),
       h('div', { className: 'extras' },
+        extra('🗯️', 'Real talk', 'What Russians really say every day: чё, блин, щас…', talkList),
         extra('🔄', 'Review', due.length ? 'About 5 minutes with words due today' : 'Practise your weakest words', () => startReview()),
         extra('📖', 'Listening story', 'Eight tiny stories, easiest first', storyList),
         extra('💬', 'Role-play', 'Speak at a café, market or station', sceneList),
@@ -304,13 +305,13 @@ function home() {
 
 // ---------------------------------------------------------------- lesson player
 let run = null;
-const saveSession = () => local.set('session', run && { type: run.type, lesson: run.lesson?.id, again: run.again, steps: run.steps, at: run.at, missed: run.missed, graded: run.graded, date: run.date });
+const saveSession = () => local.set('session', run && { type: run.type, lesson: run.lesson?.id, pack: run.pack, again: run.again, steps: run.steps, at: run.at, missed: run.missed, graded: run.graded, date: run.date });
 function savedSession() {
   const s = local.get('session');
   if (!s || s.date !== today()) return null;
   const lesson = s.lesson && data.lessons.find(l => l.id === s.lesson);
   if (s.type === 'core' && (!lesson || (!s.again && doneIds().includes(s.lesson)))) return null; // finished on another device
-  if (s.steps.some(x => x.id && !item(x.id))) return null;
+  if (s.steps.some(x => x.id && !item(x.id)) || (s.type === 'talk' && !talk.some(p => p.id === s.pack))) return null;
   return { ...s, lesson };
 }
 function startLesson(lesson, again = false) {
@@ -389,7 +390,7 @@ const STEPS = {
     const reveal = () => { word.hidden = false; say(w.ru); };
     const mark = ok => { answer(ok); next(); };
     const mic = micButton(texts => {
-      if (L.understood(texts, w.ru)) {
+      if (L.understoodAny(texts, [w.ru, ...(w.also || [])])) {
         reveal(); answer(true); fb.textContent = 'Understood. Well said!';
         const n = nextButton(); acts.replaceChildren(...listenButtons(w.ru), n); n.focus({ preventScroll: true });
       } else fb.textContent = `I heard “${texts[0]}”. Try once more, or check the answer.`;
@@ -426,6 +427,53 @@ const STEPS = {
     stage.append(h('p', { className: 'big' }, en), line, tray, fb, acts);
   },
 };
+
+// ---------------------------------------------------------------- real talk
+// Everyday spoken words: first the moment, then the word people really say, then you act it out.
+const TONES = ['Fine with anyone', 'With friends', 'Careful, can sound rude'];
+const tone = w => h('p', { className: 'tone t' + w.tone }, TONES[w.tone]);
+function talkList() {
+  show('talks', h('div', { id: 'stage' }, h('h1', {}, 'Real talk'), h('p', {}, 'The short words Russians use all day and textbooks skip. See the moment, hear the word, then act it out.'),
+    h('div', { className: 'opts' }, talk.map(p => { const known = p.items.filter(i => S.cards[i.id]).length;
+      return h('button', { onclick: () => play({ type: 'talk', pack: p.id, steps: L.talkSteps(p.items.map(i => i.id)), at: 0, missed: {}, graded: {}, date: today() }) },
+        h('span', {}, p.pic), p.title, h('div', { className: 'small' }, known ? `${known} of ${p.items.length} learned` : p.items.slice(0, 3).map(i => i.ru).join(', '))); }))));
+  scrollTo(0, 0);
+}
+Object.assign(STEPS, {
+  feel(s, stage) {
+    const w = item(s.id), acts = h('div', { className: 'acts' }), word = h('div', { hidden: true, className: 'talk' },
+      ru(w.ru), h('p', { className: 'small' }, `sounds like “${w.sound}”`), h('p', { className: 'en' }, w.en), tone(w),
+      h('button', { className: 'line1', onclick: () => listen(w.line) }, ru(w.line, '', 'b'), h('span', { className: 'small' }, w.lineEn)),
+      h('p', { className: 'small' }, w.tip));
+    acts.append(h('button', { className: 'main', onclick: () => {
+      word.hidden = false; const n = nextButton(); acts.replaceChildren(...listenButtons(w.ru), n); n.focus({ preventScroll: true }); listen(w.ru);
+    } }, 'What do Russians say?'));
+    stage.append(h('div', { className: 'pic' }, w.pic), h('p', { className: 'moment' }, w.moment), word, acts);
+  },
+  react(s, stage, fb) {
+    const w = item(s.id), pack = talk.find(p => p.id === run.pack).items, opts = L.options(w, pack), box = h('div', { className: 'opts', lang: 'ru' }), acts = h('div', { className: 'acts' });
+    for (const o of opts) box.append(h('button', { className: 'big', onclick: e => {
+      const ok = o.id === w.id; e.currentTarget.classList.add(ok ? 'yes' : 'no'); box.children[opts.indexOf(w)].classList.add('yes');
+      for (const x of box.children) x.disabled = true;
+      fb.textContent = ok ? `Yes! “${w.en}”` : `“${o.ru}” is “${o.en}”. Here you say “${w.ru}”.`;
+      answer(ok); say(w.ru);
+      const n = nextButton(); acts.replaceChildren(...listenButtons(w.ru), n); n.focus({ preventScroll: true });
+    } }, o.ru));
+    stage.append(h('p', { className: 'moment' }, w.moment), h('p', {}, 'What do you say?'), box, fb, acts);
+  },
+  act(s, stage, fb) {
+    const w = item(s.id), said = nextButton('I said it');
+    const mic = micButton(texts => {
+      const ok = L.understoodAny(texts, [w.ru, w.line, ...w.also]);
+      fb.textContent = ok ? 'Understood. Very Russian!' : `I heard “${texts[0]}”. Slang is hard for the microphone: try the whole sentence, or move on.`;
+      if (ok) { said.textContent = 'Next'; said.focus({ preventScroll: true }); }
+    }, fb);
+    if (mic) said.className = '';
+    stage.append(h('div', { className: 'pic' }, w.pic), h('p', { className: 'moment' }, w.moment), ru(w.line, 'ru big'), h('p', { className: 'en' }, w.lineEn),
+      h('p', {}, 'Say it with feeling: face, hands, everything.'), fb, h('div', { className: 'acts' }, ...[...listenButtons(w.line), mic, said].filter(Boolean)));
+    say(w.line);
+  },
+});
 
 function choose(stage, fb, text, opts, en, cls = '') {
   const box = h('div', { className: 'opts ' + cls }), acts = h('div', { className: 'acts' }), word = h('div', { hidden: audible() }, ru(text, cls ? 'big' : 'ru'));
@@ -466,13 +514,16 @@ function finish() {
     for (const i of lesson.items) if (!S.cards[i.id]) put('cards', i.id, L.grade(null, !missed[i.id], today()));
     put('lessons', lesson.id, { date: today(), at: Date.now() });
   }
+  const pack = type === 'talk' && talk.find(p => p.id === run.pack);
+  const fresh = pack ? pack.items.filter(i => !S.cards[i.id]).length : 0;
+  if (pack) for (const i of pack.items) if (!S.cards[i.id]) put('cards', i.id, L.grade(null, !missed[i.id], today()));
   run = null; saveSession(); clock.stop();
   const min = L.minutes(secsToday());
-  const pics = lesson ? lesson.items.map(i => i.pic).join(' ') : '🎉';
+  const pics = lesson || pack ? (lesson || pack).items.map(i => i.pic).join(' ') : '🎉';
   show('end', h('div', { id: 'stage' },
     h('div', { style: 'font-size:38px;line-height:1.5' }, pics),
     ru('Молоде́ц!'), h('p', { className: 'en' }, 'Well done!'),
-    h('p', {}, type === 'core' ? (again ? `You practised “${lesson.title}” again.` : `You learned ${lesson.items.length} words and phrases. They come back for review tomorrow.`) : 'Your review is finished.'),
+    h('p', {}, type === 'core' ? (again ? `You practised “${lesson.title}” again.` : `You learned ${lesson.items.length} words and phrases. They come back for review tomorrow.`) : pack ? (fresh ? `You can now react like a Russian in ${fresh} new ways. They come back for review tomorrow.` : `You practised “${pack.title}” again.`) : 'Your review is finished.'),
     h('p', {}, count ? `${count} ${count === 1 ? 'word needs' : 'words need'} a little more practice.` : 'You remembered every word.'),
     h('p', { className: 'small' }, `${min} minutes today`),
     h('button', { className: 'main', onclick: leave }, 'Back to today')));
@@ -612,7 +663,8 @@ addEventListener('keydown', e => {
 
 // ---------------------------------------------------------------- start
 try {
-  [data, scenes] = await Promise.all(['lessons.json', 'scenes.json'].map(async f => { const r = await fetch(f); if (!r.ok) throw 0; return r.json(); }));
+  [data, scenes, talk] = await Promise.all(['lessons.json', 'scenes.json', 'talk.json'].map(async f => { const r = await fetch(f); if (!r.ok) throw 0; return r.json(); }));
   for (const l of data.lessons) { l.items = l.items.map(([id, r, en, pic]) => ({ id, ru: r, en, pic })); for (const i of l.items) items[i.id] = i; }
+  for (const p of talk) { p.items = p.items.map(([id, r, en, pic, sound, tone, moment, line, lineEn, tip, also]) => ({ id, ru: r, en, pic, sound, tone, moment, line, lineEn, tip, also })); for (const i of p.items) items[i.id] = i; }
   connect();
 } catch { $('wait').textContent = 'The lessons could not be loaded. Reload the page to try again.'; }
